@@ -1,0 +1,137 @@
+.deliverables {
+    padding: var(--space-xl) 0;
+    background-color: var(--color-background-alt);
+}
+
+.deliverables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+.deliverables-content .section-header {
+    text-align: left;
+    margin-bottom: var(--space-lg);
+}
+
+.deliverables-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.deliverable-item {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-start;
+}
+
+.deliverable-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-normal);
+}
+
+.deliverable-item:hover .deliverable-icon {
+    background-color: var(--color-primary);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.deliverable-text h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-xs);
+    color: var(--color-text);
+}
+
+.deliverable-text p {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+.deliverables-image {
+    position: relative;
+    height: 600px;
+}
+
+.image-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.img-main {
+    width: 80%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    position: absolute;
+    top: 0;
+    right: 0;
+    box-shadow: var(--shadow-lg);
+    z-index: 1;
+}
+
+.img-secondary {
+    width: 60%;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    box-shadow: var(--shadow-xl);
+    border: 12px solid var(--color-background-alt);
+    z-index: 2;
+}
+
+@media (max-width: 1024px) {
+    .deliverables-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .deliverables-image {
+        height: 500px;
+        margin-top: var(--space-lg);
+    }
+
+    .img-main {
+        width: 70%;
+        right: 15%;
+    }
+
+    .img-secondary {
+        width: 50%;
+        left: 10%;
+    }
+}
+
+@media (max-width: 768px) {
+    .deliverables-image {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .deliverables-image {
+        height: 300px;
+    }
+
+    .deliverable-item {
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+}
